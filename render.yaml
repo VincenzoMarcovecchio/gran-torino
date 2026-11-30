@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: torino-traffico-dashboard
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: TRAFFIC_API_URL
+        value: https://opendata.5t.torino.it/get_fdt
+      - key: TRAFFIC_CACHE_TTL_SECONDS
+        value: "120"
